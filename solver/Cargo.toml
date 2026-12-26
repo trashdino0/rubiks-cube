@@ -1,0 +1,27 @@
+[package]
+name = "cube-solver"
+version.workspace = true
+edition.workspace = true
+license.workspace = true
+rust-version.workspace = true
+description = "Pruning tables and search algorithms for the Rubik's Cube"
+
+[lib]
+name = "cube_solver"
+path = "src/lib.rs"
+
+[[bin]]
+name = "cube-solver"
+path = "src/main.rs"
+
+[dependencies]
+cube-core = { path = "../cube-core" }
+crossbeam-channel.workspace = true
+rand = { workspace = true, features = ["std_rng"] }
+rayon.workspace = true
+
+[dev-dependencies]
+proptest.workspace = true
+
+[lints]
+workspace = true

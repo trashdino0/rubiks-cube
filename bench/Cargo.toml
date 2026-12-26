@@ -1,0 +1,28 @@
+[package]
+name = "cube-bench"
+version.workspace = true
+edition.workspace = true
+license.workspace = true
+rust-version.workspace = true
+description = "Criterion benchmarks for cube-core and cube-solver"
+publish = false
+
+[[bench]]
+name = "cube"
+harness = false
+
+[[bench]]
+name = "solvers"
+harness = false
+
+[dependencies]
+crossbeam-channel.workspace = true
+cube-core = { path = "../cube-core" }
+cube-solver = { path = "../solver" }
+rand = { workspace = true, features = ["std_rng"] }
+
+[dev-dependencies]
+criterion.workspace = true
+
+[lints]
+workspace = true
